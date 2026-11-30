@@ -1,0 +1,39 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resultado de compra</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='estilos.css') }}">
+</head>
+
+<body>
+
+    <div class="contenedor">
+
+        <h1>Resultado de la compra</h1>
+
+        <h3>Nombre del cliente: {{ nombre }}</h3>
+
+        <p>Total sin descuento: ${{ total_sin_descuento }}</p>
+
+        <p>El descuento es: ${{ descuento }}</p>
+
+        <p>El total a pagar es: ${{ total_pagar }}</p>
+
+        <a href="{{ url_for('ejercicio1') }}" class="volver">
+            Volver a calcular
+        </a>
+
+        <br>
+
+        <a href="{{ url_for('inicio') }}" class="volver">
+            Volver al menú principal
+        </a>
+
+    </div>
+
+</body>
+</html>

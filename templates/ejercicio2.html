@@ -1,0 +1,45 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inicio de sesión</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='estilos.css') }}">
+</head>
+
+<body>
+
+    <div class="contenedor">
+
+        <h1>Inicio de sesión</h1>
+
+        <form action="{{ url_for('verificar_usuario') }}" method="POST">
+
+            <label for="usuario">Ingresa tu nombre</label>
+            <input type="text" id="usuario" name="usuario"
+                   placeholder="Escribe tu usuario" required>
+
+            <label for="password">Ingresa tu contraseña</label>
+            <input type="password" id="password" name="password"
+                   placeholder="Escribe tu contraseña" required>
+
+            <button type="submit" class="boton-calcular">
+                Verificar
+            </button>
+
+        </form>
+
+        {% if mensaje %}
+            <p class="mensaje">{{ mensaje }}</p>
+        {% endif %}
+
+        <a href="{{ url_for('inicio') }}" class="volver">
+            Volver al menú principal
+        </a>
+
+    </div>
+
+</body>
+</html>
